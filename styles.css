@@ -287,6 +287,7 @@ body {
 }
 
 .bloque-central {
+  order: 3; /* En móvil y tablet va después de la descripción y los botones */
   position: relative;
   display: flex;
   justify-content: center;
@@ -391,6 +392,7 @@ body {
   }
 
   .bloque-central {
+    order: 0; /* En computador vuelve a la columna central */
     padding-top: 0;
   }
 
