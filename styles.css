@@ -1,0 +1,432 @@
+:root {
+  --fondo-oscuro: #0e102b;
+  --fondo-tarjeta: #161942;
+  --texto-hueso: #f5f0e6;
+  --texto-lavanda: #e0e7ff;
+  --celeste: #7dd3fc;
+  --lila: #c4b5fd;
+  --degradado: linear-gradient(90deg, #7dd3fc 0%, #c4b5fd 50%, #f0abfc 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--fondo-oscuro) 0%, #171947 50%, #23164d 100%);
+  color: var(--texto-hueso);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Estados de carga y error */
+.pantalla-estado {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--lila);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tarjeta-error {
+  max-width: 420px;
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.tarjeta-error h2 {
+  color: var(--lila);
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.tarjeta-error p {
+  color: var(--texto-lavanda);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+/* Estructura principal */
+.contenedor-principal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.encabezado,
+.hero {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+/* Encabezado y menú único */
+.encabezado {
+  padding-block: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.marca {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--texto-hueso);
+}
+
+.acciones-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-hamburguesa {
+  background: transparent;
+  border: none;
+  color: var(--texto-hueso);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* Menú en móvil (ocupa el 100% debajo de la barra superior cuando se abre) */
+.menu {
+  display: none;
+  order: 3;
+  width: 100%;
+  margin-top: 16px;
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.menu.abierto {
+  display: block;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--texto-lavanda);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 0;
+  transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.menu a:hover {
+  color: var(--celeste);
+  transform: translateX(4px);
+  text-shadow: 0 0 10px rgba(125, 211, 252, 0.65);
+}
+
+/* Botones degradados */
+.btn-degradado {
+  display: inline-block;
+  background: var(--degradado);
+  color: var(--fondo-oscuro);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(14, 16, 43, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-degradado:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(125, 211, 252, 0.28), 0 0 12px rgba(196, 181, 253, 0.3);
+  filter: brightness(1.07);
+}
+
+.btn-degradado:active {
+  transform: translateY(0);
+}
+
+.btn-pequeno {
+  padding: 10px 20px;
+}
+
+/* Contenido principal (Móvil 375px por defecto) */
+.hero {
+  flex: 1;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.bloque-izquierdo,
+.bloque-derecho {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pildora-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #171a45;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  margin-bottom: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-lavanda);
+}
+
+.punto-verde {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.titulo-principal {
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.grupo-skills {
+  margin-bottom: 26px;
+}
+
+.subtitulo-skills {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--celeste);
+  margin-bottom: 12px;
+}
+
+.lista-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.etiqueta-skill {
+  padding: 6px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(167, 139, 250, 0.5);
+  background-color: #1c2052;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-lavanda);
+}
+
+.descripcion {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(224, 231, 255, 0.9);
+  margin-bottom: 24px;
+}
+
+.bloque-central {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: 16px;
+}
+
+.halo-azul {
+  position: absolute;
+  bottom: 24px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.3);
+  filter: blur(45px);
+  pointer-events: none;
+}
+
+.avatar {
+  position: relative;
+  z-index: 1;
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
+}
+
+/* =========================================
+   TABLET (768 px)
+   ========================================= */
+@media (min-width: 768px) {
+  .encabezado,
+  .hero {
+    padding-inline: 40px;
+  }
+
+  .btn-hamburguesa {
+    display: none;
+  }
+
+  /* El mismo menú pasa a horizontal en el centro */
+  .menu {
+    display: block;
+    order: 0;
+    width: auto;
+    margin-top: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .menu ul {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Separadores "/" automáticos sin duplicarlos en HTML */
+  .menu li:not(:last-child)::after {
+    content: "/";
+    color: #a78bfa;
+    margin-left: 16px;
+    user-select: none;
+  }
+
+  .menu a {
+    padding: 6px 10px;
+  }
+
+  .menu a:hover {
+    transform: translateY(-2px);
+    text-shadow: 0 0 10px rgba(125, 211, 252, 0.65), 0 0 16px rgba(196, 181, 253, 0.45);
+  }
+
+  .titulo-principal {
+    font-size: 3rem;
+  }
+
+  .avatar {
+    width: 320px;
+  }
+}
+
+/* =========================================
+   COMPUTADOR (1024 px en adelante)
+   ========================================= */
+@media (min-width: 1024px) {
+  .grid-hero {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+
+  .bloque-izquierdo,
+  .bloque-derecho {
+    justify-content: center;
+    padding-bottom: 40px;
+  }
+
+  .titulo-principal {
+    font-size: 3.35rem;
+  }
+
+  .bloque-central {
+    padding-top: 0;
+  }
+
+  .avatar {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .bloque-derecho {
+    padding-left: 32px;
+    padding-top: 140px;
+  }
+}
+/* =========================================
+   PANTALLAS GRANDES / ESCRITORIO (1440 px en adelante)
+   ========================================= */
+@media (min-width: 1440px) {
+  .encabezado,
+  .hero {
+    max-width: 1620px; /* Aprovecha mejor el ancho del monitor */
+  }
+
+  .titulo-principal {
+    font-size: 3.8rem;
+  }
+
+  .descripcion {
+    font-size: 1.05rem;
+  }
+
+  .avatar {
+    max-width: 460px;
+  }
+
+  .halo-azul {
+    width: 320px;
+    height: 320px;
+  }
+}

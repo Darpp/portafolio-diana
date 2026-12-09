@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DARP.DEV | Diana - Analista de Calidad de Software</title>
+    <meta name="description" content="Portafolio personal de Diana (DARP.DEV), Analista de Calidad de Software" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <!-- ESTADO 1: Cargando -->
+    <section id="estado-carga" class="pantalla-estado">
+        <div class="spinner"></div>
+        <p>Cargando información del portafolio...</p>
+    </section>
+
+    <!-- ESTADO 2: Error -->
+    <section id="estado-error" class="pantalla-estado oculto">
+        <div class="tarjeta-error">
+            <h2>No pudimos cargar el portafolio</h2>
+            <p id="mensaje-error">Ocurrió un problema al leer los datos.</p>
+            <button id="btn-reintentar" type="button" class="btn-degradado">
+                Intentar de nuevo
+            </button>
+        </div>
+    </section>
+
+    <!-- ESTADO 3: Portafolio cargado -->
+    <div id="contenido-portafolio" class="contenedor-principal oculto">
+        <header class="encabezado">
+            <a id="marca" href="#" class="marca">DARP.DEV</a>
+            <!-- Menú único adaptable (móvil, tablet y escritorio) -->
+            <nav id="menu-principal" aria-label="Navegación principal" class="menu">
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Servicios</a></li>
+                    <li><a id="link-contacto" href="#" target="_blank" rel="noopener noreferrer">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="acciones-header">
+                <a id="btn-linkedin" href="#" target="_blank" rel="noopener noreferrer"
+                    class="btn-degradado btn-pequeno">LinkedIn</a>
+                <button id="btn-menu-movil" type="button" class="btn-hamburguesa" aria-label="Abrir menú de navegación"
+                    aria-expanded="false">☰</button>
+            </div>
+        </header>
+
+        <main class="hero">
+            <div class="grid-hero">
+                <section class="bloque-izquierdo">
+                    <div class="pildora-estado">
+                        <span class="punto-verde"></span>
+                        <span id="texto-estado"></span>
+                    </div>
+                    <h1 id="titulo-saludo" class="titulo-principal"></h1>
+                    <div class="grupo-skills">
+                        <p class="subtitulo-skills">Skills principales</p>
+                        <div id="contenedor-skills" class="lista-skills"></div>
+                    </div>
+                    <a id="btn-contactame" href="#" target="_blank" rel="noopener noreferrer"
+                        class="btn-degradado">Contáctame</a>
+                </section>
+
+                <section class="bloque-central">
+                    <div class="halo-azul" aria-hidden="true"></div>
+                    <img id="imagen-avatar" src="" alt="" class="avatar" />
+                </section>
+
+                <section class="bloque-derecho">
+                    <p id="texto-descripcion" class="descripcion"></p>
+                    <a href="#" class="btn-degradado">Ver mis proyectos</a>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

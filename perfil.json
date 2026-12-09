@@ -1,0 +1,12 @@
+{
+  "marca": "DARP.DEV",
+  "disponibilidad": "Disponible",
+  "ciudad": "Bogotá - Colombia",
+  "saludo": "Hola, Soy Diana",
+  "skills": ["Git", "Html", "Css"],
+  "descripcion": "Soy Analista de Calidad de Software, enfocada en asegurar que cada aplicativo funcione con excelencia, brindando una experiencia fluida, exitosa y confiable a las personas.",
+  "linkedinUrl": "https://www.linkedin.com/",
+  "whatsappUrl": "https://www.whatsapp.com/",
+  "imagen": "./avatar.png",
+  "imagenAlt": "Avatar ilustrado de Diana, Analista de Calidad de Software"
+}
